@@ -33,6 +33,9 @@ namespace MinidumpAnalyzer
 
         public static string FilePath => Path.Combine(DataDir, "config.ini");
 
+        // invio automatico possibile solo con un account SMTP configurato
+        public bool SmtpReady => !string.IsNullOrWhiteSpace(To) && !string.IsNullOrWhiteSpace(Username) && !string.IsNullOrWhiteSpace(SmtpServer);
+
         public bool EmailConfigured => !string.IsNullOrWhiteSpace(To) && !string.IsNullOrWhiteSpace(SmtpServer);
 
         // true se la configurazione è incorporata nell'exe (creato con --prepara)

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.IO.Compression;
 using System.Net;
 using System.Net.Mail;
@@ -84,6 +85,24 @@ namespace MinidumpAnalyzer
                 return null;
             }
             return zip;
+        }
+
+        // Zip con report e minidump, da allegare manualmente/tramite Outlook
+        public static void CreateZip(string zipPath, string reportPath, IEnumerable<string> dumps)
+        {
+            if (File.Exists(zipPath)) File.Delete(zipPath);
+            long total = 0;
+            using (var archive = ZipFile.Open(zipPath, ZipArchiveMode.Create))
+            {
+                if (reportPath != null) archive.CreateEntryFromFile(reportPath, Path.GetFileName(reportPath), CompressionLevel.Optimal);
+                foreach (var f in dumps ?? Enumerable.Empty<string>())
+                {
+                    var fi = new FileInfo(f);
+                    if (!fi.Exists || total + fi.Length > MaxAttachmentBytes * 3) continue;
+                    archive.CreateEntryFromFile(f, "minidump/" + fi.Name, CompressionLevel.Optimal);
+                    total += fi.Length;
+                }
+            }
         }
 
         public static string Describe(Exception ex)

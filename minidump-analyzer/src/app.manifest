@@ -4,8 +4,9 @@
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
     <security>
       <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
-        <!-- C:\Windows\Minidump è leggibile solo dagli amministratori -->
-        <requestedExecutionLevel level="requireAdministrator" uiAccess="false" />
+        <!-- Avvio senza permessi: l'analisi (C:\Windows\Minidump è riservata agli amministratori)
+             gira in un sotto-processo elevato, così Outlook può essere aperto dal processo normale -->
+        <requestedExecutionLevel level="asInvoker" uiAccess="false" />
       </requestedPrivileges>
     </security>
   </trustInfo>

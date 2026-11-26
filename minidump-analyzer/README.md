@@ -1,7 +1,7 @@
 # Minidump Analyzer
 
 Programma Windows (`.exe`) che legge i minidump dei crash (schermata blu) in `C:\Windows\Minidump`,
-individua la causa probabile e **invia automaticamente il report via email**.
+individua la causa probabile e prepara l'email con il report (o la invia da solo via SMTP).
 
 Funziona su Windows 10/11 senza installare nulla (usa .NET Framework 4.8, già presente nel sistema).
 Chiede i permessi di amministratore perché la cartella dei minidump è protetta.
